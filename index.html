@@ -1,4 +1,4 @@
-<<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -307,6 +307,39 @@ section p {
   letter-spacing: 2px;
 }
 
+.contact-info {
+  margin-top: 30px;
+}
+
+.contact-info p {
+  color: #F5F0E6;
+  margin: 8px 0;
+}
+
+.contact-info a {
+  color: #D4AF37;
+  text-decoration: none;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.contact-actions .contact-btn {
+  margin-top: 0;
+  font-size: 12px;
+  transition: 0.3s;
+}
+
+.contact-actions .contact-btn:hover {
+  background: #D4AF37;
+  color: #000;
+}
+
 /* FOOTER */
 
 .footer {
@@ -536,9 +569,16 @@ section p {
   <p class="subtitle">GET IN TOUCH</p>
   <h2>Let's Work Together.</h2>
   <p>Have a project in mind? We'd love to hear from you.</p>
-  <a href="mailto:hello@pixelperfect.com" class="contact-btn">
-    CONTACT US →
-  </a>
+  <div class="contact-info">
+    <p>Phone: <a href="tel:+919188605041">+91 91886 05041</a></p>
+    <p>Email: <a href="mailto:hashilhazz@gmail.com">hashilhazz@gmail.com</a></p>
+  </div>
+
+  <div class="contact-actions">
+    <a href="tel:+919188605041" class="contact-btn">CALL NOW</a>
+    <a href="https://wa.me/919188605041" target="_blank" class="contact-btn">WHATSAPP</a>
+    <a href="mailto:hashilhazz@gmail.com" class="contact-btn">EMAIL</a>
+  </div>
 </section>
 
 <footer class="footer">
