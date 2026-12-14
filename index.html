@@ -1,8 +1,447 @@
-<!DOCTYPE html>
-<html>
+<<!DOCTYPE html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
+  <title>Pixel Perfect</title>
+  <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #080808;
+  color: #F5F0E6;
+  font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 8%;
+  border-bottom: 1px solid #292319;
+}
+
+header h2 {
+  color: #D4AF37;
+  letter-spacing: 4px;
+  font-size: 20px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+nav a {
+  color: #F5F0E6;
+  text-decoration: none;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #D4AF37;
+}
+
+/* HERO SECTION */
+
+.hero {
+  text-align: center;
+  padding: 90px 20px;
+}
+
+.welcome {
+  color: #D4AF37;
+  letter-spacing: 5px;
+  font-size: 11px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 68px);
+  font-weight: 400;
+  margin: 30px 0;
+  line-height: 1.2;
+}
+
+.hero h1 span {
+  color: #D4AF37;
+}
+
+.description {
+  color: #aaa;
+  font-size: 15px;
+  line-height: 2;
+}
+
+/* BUTTON */
+
+button {
+  margin-top: 35px;
+  padding: 16px 35px;
+  background: #D4AF37;
+  color: #080808;
+  border: 1px solid #D4AF37;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: transparent;
+  color: #D4AF37;
+}
+
+/* OTHER SECTIONS */
+
+section:not(.hero) {
+  text-align: center;
+  padding: 90px 20px;
+  border-top: 1px solid #292319;
+}
+
+section h2 {
+  color: #D4AF37;
+  font-size: 30px;
+  font-weight: 400;
+  margin-bottom: 25px;
+}
+
+section p {
+  color: #aaa;
+  line-height: 2;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 600px) {
+
+  header {
+    flex-direction: column;
+    gap: 25px;
+    padding: 25px 15px;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .hero {
+    padding: 110px 15px;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+}
+
+/* LUXURY HERO DESIGN */
+
+.hero {
+  text-align: center;
+  padding: 110px 20px;
+}
+
+.welcome {
+  color: #D4AF37;
+  font-size: 11px;
+  letter-spacing: 6px;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  color: #F5F0E6;
+  font-size: clamp(38px, 6vw, 65px);
+  font-weight: 400;
+  line-height: 1.3;
+  margin-bottom: 25px;
+}
+
+.hero h1 span {
+  color: #D4AF37;
+}
+
+.description {
+  color: #B5B0A5;
+  font-size: 15px;
+  line-height: 2;
+  margin-bottom: 35px;
+}
+
+.cta {
+  display: inline-block;
+  padding: 16px 32px;
+  border: 1px solid #D4AF37;
+  color: #D4AF37;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+  transition: 0.4s;
+}
+
+.cta:hover {
+  background: #D4AF37;
+  color: #000;
+}
+
+/* ABOUT */
+
+.about {
+  text-align: center;
+  padding: 100px 25px;
+  background: #111111;
+}
+
+.about .subtitle {
+  color: #D4AF37;
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-bottom: 25px;
+}
+
+.about h2 {
+  color: #F5F0E6;
+  font-size: 35px;
+  font-weight: 400;
+  margin-bottom: 25px;
+}
+
+.about-text {
+  max-width: 600px;
+  margin: auto;
+  color: #aaa;
+  line-height: 2;
+  font-size: 15px;
+}
+
+.about h3 {
+  color: #D4AF37;
+  margin-top: 30px;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+/* SERVICES */
+
+.services {
+  text-align: center;
+  padding: 100px 25px;
+  background: #000;
+}
+
+.services .subtitle {
+  color: #D4AF37;
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-bottom: 20px;
+}
+
+.services h2 {
+  color: #F5F0E6;
+  font-size: 35px;
+  margin-bottom: 40px;
+}
+
+.service-box {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 30px 20px;
+  border: 1px solid #444;
+}
+
+.service-box h3 {
+  color: #D4AF37;
+  margin-bottom: 15px;
+}
+
+.service-box p {
+  color: #aaa;
+  line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact {
+  text-align: center;
+  padding: 100px 20px;
+  background: #111;
+}
+
+.contact .subtitle {
+  color: #D4AF37;
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-bottom: 20px;
+}
+
+.contact h2 {
+  color: #F5F0E6;
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+.contact p {
+  color: #aaa;
+  line-height: 1.8;
+}
+
+.contact-btn {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 15px 30px;
+  border: 1px solid #D4AF37;
+  color: #D4AF37;
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+
+/* FOOTER */
+
+.footer {
+  text-align: center;
+  padding: 30px 15px;
+  background: #000;
+  border-top: 1px solid #333;
+  color: #aaa;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.footer span {
+  color: #D4AF37;
+  font-weight: bold;
+}
+
+.footer h3 {
+  color: #D4AF37;
+  margin: 10px 0;
+}
+
+.footer .learning {
+  color: #aaa;
+  font-style: italic;
+  margin-bottom: 15px;
+}
+
+/* PROJECTS */
+
+.projects {
+  text-align: center;
+  padding: 100px 20px;
+  background: #111111;
+}
+
+.projects .subtitle {
+  color: #D4AF37;
+  font-size: 11px;
+  letter-spacing: 5px;
+  margin-bottom: 25px;
+}
+
+.projects h2 {
+  color: #F5F0E6;
+  font-size: 35px;
+  font-weight: 400;
+  margin-bottom: 45px;
+}
+
+/* PROJECT CARD */
+
+.project-box {
+  max-width: 500px;
+  margin: 25px auto;
+  padding: 40px 25px;
+  background: #080808;
+  border: 1px solid #393326;
+  border-radius: 5px;
+  transition: 0.4s ease;
+}
+
+.project-box:hover {
+  border-color: #D4AF37;
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.12);
+}
+
+.project-box h3 {
+  color: #D4AF37;
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.project-box p {
+  color: #AAAAAA;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+/* VIEW PROJECT BUTTON */
+
+.project-box a {
+  display: inline-block;
+  padding: 13px 28px;
+  border: 1px solid #D4AF37;
+  color: #D4AF37;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+  transition: 0.3s ease;
+}
+
+.project-box a:hover {
+  background: #D4AF37;
+  color: #000000;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav a {
+    margin: 0 6px;
+    font-size: 12px;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .services h2,
+  .about h2,
+  .contact h2 {
+    font-size: 28px;
+  }
+
+  .projects {
+    padding: 75px 15px;
+  }
+
+  .projects h2 {
+    font-size: 28px;
+  }
+
+  .project-box {
+    padding: 30px 18px;
+  }
+}
+  </style>
 </head>
 <body>
 <header>
@@ -12,6 +451,7 @@
     <a href="#home">Home</a>
     <a href="#about">About</a>
     <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -76,10 +516,11 @@
     <p>Responsive websites that work across devices.</p>
   </div>
 </section>
+
 <section class="projects" id="projects">
   <p class="subtitle">MY WORK</p>
   <h2>Featured Projects</h2>
-    <div class="project-box">
+  <div class="project-box">
     <h3>Rank Path PSC</h3>
     <p>An educational project for PSC exam preparation.</p>
     <a href="https://hashilhazz-commits.github.io/rank-path-psc/" target="_blank">VIEW PROJECT →</a>
@@ -91,7 +532,6 @@
   </div>
 </section>
 
-
 <section class="contact" id="contact">
   <p class="subtitle">GET IN TOUCH</p>
   <h2>Let's Work Together.</h2>
@@ -100,13 +540,13 @@
     CONTACT US →
   </a>
 </section>
- 
-  <footer class="footer">
-  <p>Designed & Developed by</p>
+
+<footer class="footer">
+  <p>Designed &amp; Developed by</p>
   <h3>Muhammed Hashil K</h3>
-  <p class="learning">Learning Web Design & Development</p>
+  <p class="learning">Learning Web Design &amp; Development</p>
   <p>© 2026 PIXEL PERFECT. All Rights Reserved.</p>
 </footer>
-  
+
 </body>
 </html>
